@@ -19,6 +19,13 @@ Non-obvious caveats discovered during setup:
 - **Run the app with `streamlit run app.py`** (default port 8501). Do NOT run
   `python app.py` — it imports fine but Streamlit widgets only work under the
   `streamlit run` server.
+- **Bind address matters for port-forwarding.** `.streamlit/config.toml` sets
+  `server.address = "0.0.0.0"` on purpose: by default Streamlit may bind IPv6-only
+  (`tcp6 :::8501`), which port-forwarders that dial `127.0.0.1` (IPv4) cannot reach,
+  producing `ERR_CONNECTION_REFUSED` in the browser even though the server is up.
+  Keep that setting. Verify a healthy IPv4 bind with
+  `netstat -ltn | grep 8501` (expect `0.0.0.0:8501`) and
+  `curl 127.0.0.1:8501/_stcore/health` (expect `200`).
 - **Model download on first summary.** The default model
   `sshleifer/distilbart-cnn-12-6` (~1.2 GB) is fetched from the Hugging Face Hub
   the first time `Summarizer.summarize()` runs and cached under `~/.cache/huggingface`.
