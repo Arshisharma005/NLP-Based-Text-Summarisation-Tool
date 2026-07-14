@@ -1,0 +1,10 @@
+# Web UI
+streamlit==1.59.2
+
+# NLP / summarization model (Hugging Face Transformers on PyTorch)
+transformers==5.13.1
+torch==2.13.0
+sentencepiece==0.2.2
+
+# Testing
+pytest==8.4.2
