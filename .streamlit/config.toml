@@ -1,0 +1,17 @@
+[theme]
+primaryColor = "#6366f1"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1e293b"
+font = "sans serif"
+
+[server]
+headless = true
+enableCORS = false
+# Bind to all interfaces (IPv4 included) so the app is reachable through
+# container / cloud port-forwarding. Without this, Streamlit may bind IPv6-only,
+# which forwarders that dial 127.0.0.1 cannot reach (ERR_CONNECTION_REFUSED).
+address = "0.0.0.0"
+
+[browser]
+gatherUsageStats = false
