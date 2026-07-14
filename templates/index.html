@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NLP Text Summarisation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="app">
+        <header class="hero">
+            <h1>NLP Text Summarisation Tool</h1>
+            <p>Paste any long passage and generate a concise, extractive summary powered by natural language processing.</p>
+        </header>
+
+        <main class="panels">
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Input text</h2>
+                    <span id="input-count" class="badge">0 words</span>
+                </div>
+                <textarea id="input-text" placeholder="Paste your article, essay, or document here..."></textarea>
+
+                <div class="controls">
+                    <label for="num-sentences">Summary length</label>
+                    <input type="number" id="num-sentences" min="1" max="20" value="3" />
+                    <span class="unit">sentences</span>
+                    <button id="summarize-btn">Summarise</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Summary</h2>
+                    <span id="reduction" class="badge badge-accent"></span>
+                </div>
+                <div id="summary-output" class="summary-output">
+                    <p class="placeholder">Your summary will appear here.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Built with Flask + NLTK &middot; extractive frequency-based summarization</span>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
